@@ -82,6 +82,8 @@ jobs:
         uses: astral-sh/setup-uv@v8.2.0
         with:
           enable-cache: true
+          # Without a pin uv picks 3.14, which locked deps have no wheels for.
+          python-version: "3.12"
       - name: Install Rust
         # river is built from a git fork (see [tool.uv.sources]) and needs a
         # Rust toolchain on Linux.
